@@ -1,14 +1,27 @@
 # Малмыж · 3D-демо
 
-[Открыть интерактивный дом](https://snakattack.github.io/malmyzh-3d-demo/)
+Один дом в двух вариантах. Для просмотра нужен браузер с WebGL 2.
 
-[![Внешний вид дома](preview.png)](https://snakattack.github.io/malmyzh-3d-demo/)
+| [V1 · Простая модель](https://snakattack.github.io/malmyzh-3d-demo/) | [V2 · Реалистичная модель](https://snakattack.github.io/malmyzh-3d-demo/v2/) |
+| --- | --- |
+| [![Макет дома и участка](preview.png)](https://snakattack.github.io/malmyzh-3d-demo/) | [![Дом со стороны террасы](v2/preview.png)](https://snakattack.github.io/malmyzh-3d-demo/v2/) |
+| Для быстрого знакомства с планировкой, комнатами и участком. | Для осмотра фасадов, отделки и мебели с близкого расстояния. |
+
+В режиме «Снаружи» можно переключаться между версиями. Обе страницы открываются отдельно, поэтому загрузка V1 не требует материалов V2.
+
+## Прогулка по интерьеру V2
+
+[Гостиная](https://snakattack.github.io/malmyzh-3d-demo/v2/?view=living) · [Столовая](https://snakattack.github.io/malmyzh-3d-demo/v2/?view=dining-room) · [Кухня](https://snakattack.github.io/malmyzh-3d-demo/v2/?view=kitchen) · [Спальня](https://snakattack.github.io/malmyzh-3d-demo/v2/?view=bedroom)
 
 - Вращайте модель мышью или пальцем. Для приближения используйте колёсико или щипок.
 - В режиме «В разрезе» нажмите на название комнаты, чтобы рассмотреть её отдельно.
 - На плане можно измерить расстояние между двумя точками.
-- Для прогулки нажмите на входную дверь и идите вперёд. Используйте WASD, стрелки или экранный джойстик.
+- При прогулке нажмите на дверь, чтобы открыть её. Для движения используйте WASD, стрелки или экранный джойстик.
 
-Для просмотра нужен браузер с WebGL 2. Размеры и отделка восстановлены приблизительно по [материалам проекта «Малмыж»](https://doma-vyatki.ru/proekty/doma-iz-otsilindrovannogo-brevna/malmyzh/).
+## Материалы
 
-Репозиторий содержит статическую сборку демонстрации. [Лицензии Three.js и Inter](licenses.txt).
+Размеры восстановлены приблизительно по [проекту «Малмыж»](https://doma-vyatki.ru/proekty/doma-iz-otsilindrovannogo-brevna/malmyzh/). Отделка, мебель и окружение подобраны для демонстрации.
+
+В V2 использованы материалы Poly Haven по [лицензии CC0](https://polyhaven.com/license). [Coated Pine 02](https://polyhaven.com/a/coated_pine_02) создали Charlotte Baglioni и Jenelle van Heerden, [Exterior Wall Cladding](https://polyhaven.com/a/exterior_wall_cladding) — Charlotte Baglioni, [Epping Forest 02](https://polyhaven.com/a/epping_forest_02) — Andreas Mischok.
+
+Репозиторий содержит статические сборки демонстрации. [Лицензии Three.js и Inter](licenses.txt).

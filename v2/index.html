@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Малмыж · Реалистичная модель дома · V2</title>
+    <meta name="theme-color" content="#f3f3ef" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 14L16 3l13 11v15H3z' fill='%23db602f'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-K6BSsLua.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-RoKnwgH3.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-1tTZofrQ.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DkA59_Hv.css">
+    <link rel="stylesheet" href="../versions.css" />
+    <meta name="description" content="Осмотрите бревенчатый дом «Малмыж» с участка, загляните в гостиную, на кухню и в спальню." />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Малмыж · Реалистичная модель дома · V2" />
+    <meta property="og:description" content="Осмотрите бревенчатый дом «Малмыж» с участка, загляните в гостиную, на кухню и в спальню." />
+    <meta property="og:url" content="https://snakattack.github.io/malmyzh-3d-demo/v2/" />
+    <meta property="og:image" content="https://snakattack.github.io/malmyzh-3d-demo/v2/preview.png" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main id="viewport" aria-label="Интерактивная модель дома Малмыж">
+      <canvas
+        id="scene"
+        aria-label="Модель дома. Перетаскивайте для поворота, используйте колесо для приближения."
+      ></canvas>
+      <svg id="marks" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div id="readout" class="floating" role="status" hidden></div>
+    </main>
+    <header>
+      <button id="identity" title="О проекте" aria-label="О проекте Малмыж">
+        <svg
+          viewBox="0 0 48 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 21 19 7l15 14v20L19 33 4 41z" />
+          <path d="M19 7l13 5 12 12v12l-10 5M19 33V20l7 6v10M4 21l7 3 8-8" />
+        </svg>
+        <span
+          ><strong>Малмыж</strong><small>112 м² <i></i> 1 этаж <i></i> 2 спальни</small></span
+        >
+      </button>
+      <nav class="floating" id="modes" aria-label="Вид дома">
+        <button data-mode="outside" aria-pressed="true"><i data-icon="house"></i>Снаружи</button>
+        <button data-mode="cut"><i data-icon="cut"></i>В разрезе</button>
+        <button data-mode="plan"><i data-icon="plan"></i>План</button>
+        <button data-mode="walk"><i data-icon="walk"></i>Прогулка</button>
+      </nav>
+      <div class="actions">
+        <button id="light" class="floating" title="Время суток" data-icon="sun"></button>
+        <button id="help" class="floating" title="Управление" data-icon="help"></button>
+        <button id="full" class="floating" title="На весь экран" data-icon="full"></button>
+      </div>
+      <nav class="versions floating" aria-label="Версия модели">
+        <a href="../"><b>V1</b> Простая</a>
+        <span aria-current="page"><b>V2</b> Реалистичная</span>
+      </nav>
+    </header>
+    <div id="zoom" class="floating">
+      <button id="plus" title="Приблизить" data-icon="plus"></button>
+      <button id="minus" title="Отдалить" data-icon="minus"></button>
+      <hr />
+      <button id="reset" title="Исходный вид" data-icon="center"></button>
+    </div>
+    <button id="compass" title="Повернуть к главному фасаду" aria-label="Повернуть к главному фасаду">
+      <svg viewBox="0 0 90 90" aria-hidden="true">
+        <circle
+          cx="45"
+          cy="45"
+          r="29"
+          fill="none"
+          stroke="currentColor"
+          stroke-dasharray="1 4.0615"
+          opacity=".48"
+          stroke-width="3"
+        />
+        <g fill="currentColor" text-anchor="middle" font-size="10" font-weight="600">
+          <text x="45" y="10">С</text>
+          <text x="45" y="87">Ю</text>
+          <text x="7" y="49">З</text>
+          <text x="83" y="49">В</text>
+        </g>
+        <path fill="var(--accent)" d="M45 22 38 45 45 42 52 45Z" />
+        <path fill="currentColor" d="M45 68 38 47 45 44 52 47Z" />
+      </svg>
+    </button>
+    <footer>
+      <div id="tools" class="floating">
+        <button id="layers"><i data-icon="layers"></i>Слои</button>
+        <hr />
+        <button id="measure"><i data-icon="ruler"></i>Измерить</button>
+        <hr />
+        <button id="views"><i data-icon="camera"></i>Ракурсы</button>
+      </div>
+      <div id="panel" class="floating" hidden></div>
+      <button id="back" class="floating" hidden>Все помещения</button>
+      <div id="walktools" class="floating" hidden>
+        <button id="return">К входу</button><button id="leave">Выйти из прогулки</button>
+      </div>
+      <div id="hint" class="floating" hidden></div>
+    </footer>
+    <div class="tips">
+      <span><i data-icon="mouse"></i>Вращение</span><span><i data-icon="scroll"></i>Масштаб</span>
+    </div>
+    <output id="location" class="floating" hidden></output>
+    <div id="stick" hidden><div></div></div>
+    <dialog id="dialog">
+      <button id="close" data-icon="close" title="Закрыть"></button>
+      <div id="details"></div>
+    </dialog>
+    <div id="loading">Собираем дом…</div>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+/* The switch belongs to the demo site. Each page loads only its own scene. */
+.versions {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 560;
+  white-space: nowrap;
+  border-radius: 14px;
+}
+.versions > * {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0 10px;
+  min-height: 33px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 10px;
+}
+.versions b {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 620;
+}
+.versions [aria-current] {
+  background: #e5783826;
+}
+.versions [aria-current] b { color: #b84814; }
+.dark .versions [aria-current] b { color: #ffa671; }
+.versions a:hover { background: var(--hover); }
+.versions a:focus-visible { outline: 2px solid var(--accent); }
+body[data-mode]:not([data-mode="outside"]) .versions { display: none; }
+@media (max-width: 960px) and (orientation: portrait), (max-width: 880px) {
+  .versions {
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 72px);
+  }
+}
+@media (max-width: 510px) {
+  .versions { top: calc(100% + 90px); }
+  #identity small { gap: 4px; font-size: 10px; }
+}
+@media (max-width: 370px) {
+  #identity small { display:none; }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .versions { left: 0; transform: none; top: 52px; }
+  .versions > * { min-height: 28px; padding: 0 7px; }
+}

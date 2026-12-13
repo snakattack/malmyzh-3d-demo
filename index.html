@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Малмыж · Интерактивная модель дома</title>
+    <title>Малмыж · Простая модель дома · V1</title>
     <meta name="theme-color" content="#f3f3ef" />
     <link
       rel="icon"
@@ -13,11 +13,12 @@
     <link rel="modulepreload" crossorigin href="./assets/three-core-B9qm3fNe.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-DhEdYHsO.js">
     <link rel="stylesheet" crossorigin href="./assets/index-Ba7i8PMY.css">
-    <meta name="description" content="Осмотрите дом «Малмыж» снаружи и в разрезе, изучите план и пройдитесь по комнатам." />
+    <link rel="stylesheet" href="./versions.css" />
+    <meta name="description" content="Наглядная 3D-модель «Малмыжа». Изучите план дома, снимите крышу и пройдите по комнатам." />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Малмыж · Интерактивная 3D-модель дома" />
-    <meta property="og:description" content="Осмотрите фасады, изучите планировку и зайдите в дом через террасу." />
+    <meta property="og:title" content="Малмыж · Простая модель дома · V1" />
+    <meta property="og:description" content="Наглядная 3D-модель «Малмыжа». Изучите план дома, снимите крышу и пройдите по комнатам." />
     <meta property="og:url" content="https://snakattack.github.io/malmyzh-3d-demo/" />
     <meta property="og:image" content="https://snakattack.github.io/malmyzh-3d-demo/preview.png" />
     <meta property="og:image:width" content="1440" />
@@ -63,6 +64,10 @@
         <button id="help" class="floating" title="Управление" data-icon="help"></button>
         <button id="full" class="floating" title="На весь экран" data-icon="full"></button>
       </div>
+      <nav class="versions floating" aria-label="Версия модели">
+        <span aria-current="page"><b>V1</b> Простая</span>
+        <a href="./v2/"><b>V2</b> Реалистичная</a>
+      </nav>
     </header>
     <div id="zoom" class="floating">
       <button id="plus" title="Приблизить" data-icon="plus"></button>
