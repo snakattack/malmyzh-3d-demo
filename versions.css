@@ -54,3 +54,6 @@ body[data-mode]:not([data-mode="outside"]) .versions { display: none; }
   .versions { left: 0; transform: none; top: 52px; }
   .versions > * { min-height: 28px; padding: 0 7px; }
 }
+@media (max-width: 390px) {
+  .versions > * { padding: 0 5px; font-size: 11px; gap: 3px; }
+}
